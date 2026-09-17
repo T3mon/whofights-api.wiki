@@ -1,14 +1,14 @@
-# Fight Calendar
+# WhoFights
 
-A combat sports events calendar (UFC, ONE, RIZIN, BKFC, and other tracked promotions), built as a multi-repo project: a shared JSON API backend, a scraper that feeds it, and (eventually) a React frontend. This page is the system-wide overview - each repo's own README covers the setup/usage details specific to that repo.
+A combat sports events calendar (UFC, ONE, RIZIN, BKFC, and other tracked promotions) at [whofights.com](https://whofights.com), built as a multi-repo project: a shared JSON API backend, a scraper that feeds it, and a React frontend. This page is the system-wide overview - each repo's own README covers the setup/usage details specific to that repo.
 
 ## Repositories
 
 | Repo | What it is | Owns |
 |---|---|---|
-| [fight-calendar-api](https://github.com/T3mon/fight-calendar-api) | ASP.NET Core JSON API | Postgres schema, Staging/Production deploys |
+| [whofights-api](https://github.com/T3mon/whofights-api) | ASP.NET Core JSON API + auth service | Postgres schema, Staging/Production deploys |
 | [Tapology-firebase-scraper](https://github.com/T3mon/Tapology-firebase-scraper) | Node.js scraper | Writes raw events to the shared Firestore |
-| fight-calendar-web | React frontend | Not created yet |
+| [whofights-web-ui](https://github.com/T3mon/whofights-web-ui) | React frontend | The site at whofights.com, Staging/Production static deploys |
 
 ## Architecture
 
@@ -21,8 +21,8 @@ flowchart TD
     FS[(Firestore\npublic read)]
     Staging[Render: Staging\nauto-deploy on push]
     Prod[Render: Production\nmanual deploy only]
-    NeonS[(Neon: fight-calendar-staging)]
-    NeonP[(Neon: fight-calendar-production)]
+    NeonS[(Neon: whofights-staging)]
+    NeonP[(Neon: whofights-production)]
 
     You --> Compose
     You --> GH
@@ -49,7 +49,7 @@ flowchart TD
 - A GitHub invite as a collaborator on whichever repo(s) you're working in
 - Local tools: [.NET 10 SDK](https://dotnet.microsoft.com/download), [Docker Desktop](https://www.docker.com/products/docker-desktop/), git, and the `dotnet-ef` CLI tool (`dotnet tool install --global dotnet-ef`)
 
-No Render, Neon, or Firebase account needed to start coding. Local development runs against a throwaway Docker Postgres (not Neon), and reading the event data from Firestore doesn't require credentials - its security rules allow anonymous/public reads. Follow the "Local development" section in [fight-calendar-api's README](https://github.com/T3mon/fight-calendar-api#local-development) to get running.
+No Render, Neon, or Firebase account needed to start coding. Local development runs against a throwaway Docker Postgres (not Neon), and reading the event data from Firestore doesn't require credentials - its security rules allow anonymous/public reads. Follow the "Local development" section in [whofights-api's README](https://github.com/T3mon/whofights-api#local-development) to get running.
 
 ### To manage the deployed environments (only if you're touching infra, not day-to-day coding)
 
@@ -65,5 +65,6 @@ The current owner on GitHub, Render, and Neon is `T3mon` - that's who sends the 
 
 ## Repo-specific docs
 
-- [fight-calendar-api README](https://github.com/T3mon/fight-calendar-api#readme) - local setup, environment variables, deployment details, project layout
+- [whofights-api README](https://github.com/T3mon/whofights-api#readme) - local setup, environment variables, deployment details, project layout
+- [whofights-web-ui README](https://github.com/T3mon/whofights-web-ui#readme) - frontend setup, environment variables
 - [Tapology-firebase-scraper README](https://github.com/T3mon/Tapology-firebase-scraper#readme) - how the scraper works, what it scrapes
